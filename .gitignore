@@ -1,0 +1,29 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies and builds
+node_modules/
+dist/
+
+# Python environment and cache
+backend/venv/
+__pycache__/
+*.py[cod]
+
+# Local databases and backups
+backend/*.db
+backend/*.sqlite
+backend/*.sqlite3
+backend/*.db-*
+backend/*.backup*
+
+# Local environment files
+.venv/
+venv/
+
+# Editor and operating-system files
+.vscode/
+.DS_Store
+Thumbs.db
