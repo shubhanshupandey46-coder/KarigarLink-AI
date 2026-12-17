@@ -24,7 +24,9 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 if not GEMINI_API_KEY:
     raise RuntimeError(
-        "GEMINI_API_KEY is missing from the backend/.env file."
+        "GEMINI_API_KEY environment variable is missing. "
+        "Set it in backend/.env for local development or in your "
+        "hosting provider's environment settings for deployment."
     )
 
 client = genai.Client(api_key=GEMINI_API_KEY)
@@ -55,12 +57,24 @@ def initialize_catalog():
 # CORS
 # --------------------------------------------------
 
+# Keep local development origins and add the deployed frontend origin.
+# On Render, set FRONTEND_ORIGIN to the exact public frontend URL,
+# for example: https://karigarlink-ai.onrender.com
+frontend_origins = [
+    origin.strip().rstrip("/")
+    for origin in os.getenv("FRONTEND_ORIGIN", "").split(",")
+    if origin.strip()
+]
+
+allowed_origins = list(dict.fromkeys([
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    *frontend_origins,
+]))
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
